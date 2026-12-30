@@ -1,5 +1,5 @@
 # ========== 构建阶段 ==========
-FROM registry.cn-hangzhou.aliyuncs.com/mse-test/liulei_study_repository AS builder
+FROM registry.cn-hangzhou.aliyuncs.com/mse-test/liulei_study_repository:maven-jdk8 AS builder
 
 WORKDIR /build
 COPY . .
