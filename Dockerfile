@@ -6,7 +6,7 @@ COPY . .
 RUN mvn clean package -DskipTests
 
 # ========== 运行阶段 ==========
-FROM registry.access.redhat.com/ubi8/openjdk-8
+FROM registry.cn-hangzhou.aliyuncs.com/mse-test/liulei_study_repository
 
 USER root
 RUN mkdir -p /home/cloudnative
