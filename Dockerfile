@@ -1,11 +1,17 @@
+# ========== 构建阶段 ==========
+FROM registry.cn-hangzhou.aliyuncs.com/mse-test/liulei_study_repository AS builder
+
+WORKDIR /build
+COPY . .
+RUN mvn clean package -DskipTests
+
+# ========== 运行阶段 ==========
 FROM registry.access.redhat.com/ubi8/openjdk-8:latest
 
 USER root
-
 RUN mkdir -p /home/cloudnative
-
 WORKDIR /home/cloudnative
 
-COPY target/nacos-consumer-demo-1.0-SNAPSHOT.jar /home/cloudnative/nacos-consumer-demo-1.0-SNAPSHOT.jar
+COPY --from=builder /build/target/nacos-consumer-demo-1.0-SNAPSHOT.jar ./nacos-consumer-demo-1.0-SNAPSHOT.jar
 
-ENTRYPOINT ["java","-jar","nacos-consumer-demo-1.0-SNAPSHOT.jar"]
+ENTRYPOINT ["java", "-jar", "nacos-consumer-demo-1.0-SNAPSHOT.jar"]
