@@ -17,6 +17,6 @@ public class EchoController {
     @RequestMapping(value = "/echo-consumer", method = RequestMethod.GET)
     @ResponseBody
     public String feign() {
-        return echoService.echo();
+        return "receive：" + echoService.echo();
     }
 }
